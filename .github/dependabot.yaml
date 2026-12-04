@@ -19,6 +19,17 @@ updates:
       - dependency-name: vue-tsc
         versions: ['3.3.12', '3.3.13']
 
+  - package-ecosystem: docker-compose
+    directory: /e2e
+    target-branch: stg
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    # テスト対象のイメージは固定
+    allow:
+      - dependency-name: playwright
+
   - package-ecosystem: github-actions
     directory: /
     target-branch: stg
