@@ -31,11 +31,11 @@
 		"vue-router": "^5.5.3"
 	},
 	"devDependencies": {
-		"@cloudflare/workers-types": "^5.20261125.1",
+		"@cloudflare/workers-types": "^5.20261127.1",
 		"nitro-cloudflare-dev": "^0.2.2",
 		"typescript": "npm:@typescript/typescript6@^6.0.2",
 		"vitest": "5.1.2",
 		"vue-tsc": "3.3.14",
-		"wrangler": "^4.168.0"
+		"wrangler": "^4.169.0"
 	}
 }
