@@ -9,9 +9,9 @@
 		"typecheck": "tsc6 --noEmit && tsc6 --noEmit -p app"
 	},
 	"devDependencies": {
-		"@cloudflare/workers-types": "^5.20261127.1",
-		"@playwright/test": "1.65.1",
-		"@types/node": "^26.6.11",
+		"@cloudflare/workers-types": "^5.20261209.1",
+		"@playwright/test": "1.66.0",
+		"@types/node": "^26.6.12",
 		"typescript": "npm:@typescript/typescript6@^6.0.2"
 	}
 }
