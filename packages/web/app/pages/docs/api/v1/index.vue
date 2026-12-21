@@ -1,7 +1,7 @@
 <template>
 	<div class="bg-neutral-50 dark:bg-black">
 		<!-- Hero -->
-		<Hero
+		<SiteHero
 			label="Developer Resources"
 			title="API v1"
 			description="(Unofficial) Misskey Server List API v1 Documentation"

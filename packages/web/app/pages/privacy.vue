@@ -1,7 +1,7 @@
 <template>
 	<div class="bg-neutral-50 dark:bg-black">
 		<!-- Hero -->
-		<Hero
+		<SiteHero
 			label="(Unofficial) Misskey Server List"
 			title="Privacy Policy"
 			description="本サイトにおける個人情報の取り扱い方針について"

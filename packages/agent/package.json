@@ -6,7 +6,7 @@
 		"build": "pnpm --filter @mil/core build",
 		"dev": "wrangler dev --persist-to ../../.wrangler/state",
 		"deploy": "wrangler deploy",
-		"typecheck": "tsc --noEmit",
+		"typecheck": "tsrs --noEmit",
 		"jobs:migrate:local": "wrangler d1 migrations apply misskey-instance-list-jobs --local --persist-to ../../.wrangler/state",
 		"jobs:migrate:stg": "wrangler d1 migrations apply misskey-instance-list-jobs-stg --remote --env stg",
 		"jobs:migrate:deploy": "wrangler d1 migrations apply misskey-instance-list-jobs-prod --remote --env prod"
@@ -18,7 +18,6 @@
 	"devDependencies": {
 		"@cloudflare/workers-types": "^5.20261209.1",
 		"@types/node": "^26.6.12",
-		"typescript": "^7.0.2",
 		"wrangler": "^4.173.1"
 	}
 }

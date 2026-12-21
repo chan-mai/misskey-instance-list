@@ -8,7 +8,7 @@
 		"dev:agent": "pnpm --filter @mil/agent dev",
 		"dev:web": "pnpm --filter @mil/web dev",
 		"build": "pnpm -r build",
-		"lint": "oxlint",
+		"lint": "TSRS_LINT_RUN_EXTERNAL_CODE=1 oxlint --type-aware",
 		"typecheck": "pnpm -r typecheck",
 		"test": "pnpm --filter @mil/core --filter @mil/web test",
 		"test:e2e": "pnpm --filter @mil/e2e e2e",
@@ -23,12 +23,12 @@
 		"format:check": "oxfmt --check"
 	},
 	"devDependencies": {
-		"@chan-mai/oxc-config": "^1.3.0",
+		"@chan-mai/oxc-config": "^1.4.0",
 		"concurrently": "^10.1.0",
-		"oxfmt": "^0.82.0",
-		"oxlint": "^1.97.0",
-		"oxlint-tsgolint": "^7.0.2009",
-		"typescript": "npm:@typescript/typescript6@^6.0.2"
+		"oxfmt": "^0.83.0",
+		"oxlint": "^1.98.0",
+		"oxlint-plugin-vize": "^0.926.0",
+		"tsrs": "^7.1.0"
 	},
 	"packageManager": "pnpm@10.33.2"
 }

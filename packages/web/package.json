@@ -8,7 +8,7 @@
 		"generate": "nuxt generate",
 		"preview": "wrangler dev",
 		"deploy": "wrangler deploy",
-		"typecheck": "nuxi typecheck && tsc6 --noEmit -p test",
+		"typecheck": "nuxt prepare && tsrs --runExternalCode --noEmit -p .nuxt/tsconfig.app.json && tsrs --runExternalCode --noEmit -p .nuxt/tsconfig.server.json && tsrs --noEmit -p .nuxt/tsconfig.shared.json && tsrs --noEmit -p .nuxt/tsconfig.node.json && tsrs --noEmit -p test",
 		"test": "vitest run",
 		"postinstall": "nuxt prepare"
 	},
@@ -32,10 +32,10 @@
 	},
 	"devDependencies": {
 		"@cloudflare/workers-types": "^5.20261209.1",
+		"@vizejs/nuxt": "^0.926.0",
 		"nitro-cloudflare-dev": "^0.2.2",
-		"typescript": "npm:@typescript/typescript6@^6.0.2",
 		"vitest": "5.1.2",
-		"vue-tsc": "3.4.1",
+		"vize": "^0.926.0",
 		"wrangler": "^4.173.1"
 	}
 }

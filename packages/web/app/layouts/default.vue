@@ -1,10 +1,10 @@
 <template>
 	<div class="min-h-screen w-full bg-neutral-50 text-neutral-800 dark:bg-black dark:text-neutral-100">
-		<Header />
+		<SiteHeader />
 		<main>
 			<slot />
 		</main>
-		<Footer />
+		<SiteFooter />
 	</div>
 </template>
 
