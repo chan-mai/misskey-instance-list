@@ -1,7 +1,7 @@
 <template>
 	<div class="bg-neutral-50 dark:bg-black">
 		<!-- Hero -->
-		<Hero label="Network Statistics" title="Stats" description="Misskeyネットワークの統計情報" :show-scroll="true" />
+		<SiteHero label="Network Statistics" title="Stats" description="Misskeyネットワークの統計情報" :show-scroll="true" />
 
 		<StateLoading v-if="pending" message="Loading statistics" class="py-32" />
 

@@ -324,7 +324,7 @@ useJsonld(() => ({
 <template>
 	<div>
 		<!-- Fullscreen Hero -->
-		<Hero label="(Unofficial) Misskey Server List" title="Servers" description="Misskeyサーバーをさがす" :show-scroll="true" />
+		<SiteHero label="(Unofficial) Misskey Server List" title="Servers" description="Misskeyサーバーをさがす" :show-scroll="true" />
 
 		<!-- Filter Tabs -->
 		<FilterTabs
@@ -381,7 +381,9 @@ useJsonld(() => ({
 					"
 				>
 					<!-- Server cards -->
-					<ServerCard v-if="instances.length > 0" v-for="instance in instances" :key="instance.host" :instance="instance" :view="v_view" />
+					<template v-if="instances.length > 0">
+						<ServerCard v-for="instance in instances" :key="instance.host" :instance="instance" :view="v_view" />
+					</template>
 
 					<!-- Error state (only if no data) -->
 					<StateError v-else-if="errorMessage && instances.length === 0" :message="errorMessage">

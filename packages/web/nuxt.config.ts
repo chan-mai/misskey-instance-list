@@ -11,6 +11,7 @@ export default defineNuxtConfig({
 	css: ['kiso.css', '~/assets/css/fonts.css', '~/assets/css/style.css'],
 	// nitro-cloudflare-devが無いとdev時にevent.context.cloudflare.envが空になりD1へ届かない
 	modules: [
+		'@vizejs/nuxt',
 		'@nuxtjs/tailwindcss',
 		'nuxt-gtag',
 		'@nuxtjs/color-mode',
@@ -29,6 +30,9 @@ export default defineNuxtConfig({
 			strictTransportSecurity: false,
 		},
 		rateLimiter: false,
+	},
+	vize: {
+		lint: false,
 	},
 	oidc: {
 		enabled: true,
