@@ -29,6 +29,35 @@ const post = async (url, body, headers = {}) => {
 	return text ? JSON.parse(text) : null;
 };
 
+const markModeratorActive = async (base, i) => {
+	const url = new URL('/streaming', base.replace(/^https:/, 'wss:'));
+	url.searchParams.set('i', i);
+
+	await new Promise((resolve, reject) => {
+		const ws = new WebSocket(url);
+		const timeout = setTimeout(() => {
+			ws.close();
+			reject(new Error(`timeout connecting to ${url.host} streaming`));
+		}, 10_000);
+		ws.onopen = () => {
+			clearTimeout(timeout);
+			ws.close();
+			resolve();
+		};
+		ws.onerror = () => {
+			clearTimeout(timeout);
+			reject(new Error(`failed to connect to ${url.host} streaming`));
+		};
+	});
+
+	const me = await post(`${base}/api/i`, { i });
+	await waitFor(
+		`${url.host} moderator activity`,
+		async () => (await post(`${base}/api/admin/show-user`, { i, userId: me.id })).lastActiveDate != null,
+		30_000,
+	);
+};
+
 const MISSKEY = {
 	alpha: {
 		meta: {
@@ -98,6 +127,10 @@ const provisionMisskey = async (name, spec) => {
 
 	const admin = await post(`${base}/api/admin/accounts/create`, { username: 'admin', password: PASSWORD });
 	const i = admin.token;
+
+	if (spec.meta.disableRegistration === false) {
+		await markModeratorActive(base, i);
+	}
 
 	await post(`${base}/api/admin/update-meta`, { i, federation: 'all', ...spec.meta });
 
