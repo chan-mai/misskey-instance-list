@@ -2,6 +2,15 @@
 import { expect, test } from '@playwright/test';
 import { ADMIN_STATE, HOSTS, loginWithZitadel } from './support';
 
+import type { Page } from '@playwright/test';
+
+const waitForSelectHydration = async (page: Page) => {
+	await page.waitForFunction(() => {
+		const select = document.querySelector('select');
+		return !!select && '_modelValue' in select;
+	});
+};
+
 test.describe('未ログイン', () => {
 	test('管理APIは401', async ({ request }) => {
 		for (const path of ['/api/admin/stats', '/api/admin/exclusions']) {
@@ -40,6 +49,7 @@ test.describe('管理者', () => {
 
 	test('source/検索語から自動除外ホストを抽出, 操作不可に', async ({ page }) => {
 		await page.goto('/admin/excluded-hosts');
+		await waitForSelectHydration(page);
 		await page.getByRole('combobox').selectOption('system');
 
 		const rows = page.getByRole('row').filter({ has: page.getByRole('cell') });
@@ -69,6 +79,7 @@ test.describe('管理者', () => {
 		page.on('dialog', dialog => dialog.accept());
 
 		await page.goto('/admin/excluded-hosts');
+		await waitForSelectHydration(page);
 		await page.getByRole('combobox').selectOption('manual');
 		const rows = page.getByRole('row').filter({ hasText: domain });
 
